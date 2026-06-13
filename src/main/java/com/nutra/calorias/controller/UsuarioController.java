@@ -61,4 +61,5 @@ public class UsuarioController {
     public ResponseEntity<Double> calcularTDEE(@PathVariable Long id) {
         return ResponseEntity.ok(usuarioService.calcularTDEE(id));
     }
+
 }

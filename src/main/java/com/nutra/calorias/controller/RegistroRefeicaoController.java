@@ -69,4 +69,5 @@ public class RegistroRefeicaoController {
         registroService.deletar(id);
         return ResponseEntity.noContent().build();
     }
+
 }

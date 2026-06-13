@@ -1,4 +1,4 @@
-package com.nutra.calorias.exception;
+package com.nutra.calorias.exceptions;
 
 import java.time.LocalDateTime;
 

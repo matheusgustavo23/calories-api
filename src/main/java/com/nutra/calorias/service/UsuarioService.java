@@ -64,7 +64,7 @@ public class UsuarioService {
     }
     public Usuario buscarEntidade(Long id) {
         return usuarioRepository.findById(id)
-                .orElseThrow(() -> new com.nutra.calorias.exception.ResourceNotFoundException("Usuário não encontrado com id: " + id));
+                .orElseThrow(() -> new com.nutra.calorias.exceptions.ResourceNotFoundException("Usuário não encontrado com id: " + id));
     }
 
     private UsuarioResponseDTO toDTO(Usuario u) {

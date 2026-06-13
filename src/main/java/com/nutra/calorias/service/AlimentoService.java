@@ -46,7 +46,7 @@ public class AlimentoService {
 
     public Alimento buscarEntidade(Long id) {
         return alimentoRepository.findById(id)
-                .orElseThrow(() -> new com.nutra.calorias.exception.ResourceNotFoundException("Alimento não encontrado com id: " + id));
+                .orElseThrow(() -> new com.nutra.calorias.exceptions.ResourceNotFoundException("Alimento não encontrado com id: " + id));
     }
 
     private AlimentoResponseDTO toDTO(Alimento a) {
