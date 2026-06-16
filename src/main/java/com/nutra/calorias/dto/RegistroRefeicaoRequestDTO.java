@@ -16,8 +16,6 @@ public class RegistroRefeicaoRequestDTO {
     @NotNull(message = "ID do alimento é obrigatório")
     private Long alimentoId;
 
-    @NotNull(message = "Quantidade em gramas é obrigatória")
-    @Min(value = 1, message = "Quantidade deve ser maior que 0")
     private Double quantidadeGramas;
 
     @NotNull(message = "Data é obrigatória")
@@ -28,7 +26,5 @@ public class RegistroRefeicaoRequestDTO {
             message = "Tipo deve ser: cafe, almoco, lanche ou jantar")
     private String tipoRefeicao;
 
-    @NotNull(message = "Quantidade em ml é obrigatória")
-    @Min(value = 1, message = "Quantidade deve ser maior que 0")
     private Double quantidadeMl;
 }

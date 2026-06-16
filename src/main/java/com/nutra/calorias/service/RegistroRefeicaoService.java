@@ -19,23 +19,6 @@ public class RegistroRefeicaoService {
     private final UsuarioService usuarioService;
     private final AlimentoService alimentoService;
 
-    public RegistroRefeicaoResponseDTO salvar(RegistroRefeicaoRequestDTO dto) {
-        Usuario usuario = usuarioService.buscarEntidade(dto.getUsuarioId());
-        Alimento alimento = alimentoService.buscarEntidade(dto.getAlimentoId());
-
-        double calorias = (alimento.getCaloriasPor100g() / 100) * dto.getQuantidadeGramas();
-
-        RegistroRefeicao registro = RegistroRefeicao.builder()
-                .usuario(usuario)
-                .alimento(alimento)
-                .quantidadeGramas(dto.getQuantidadeGramas())
-                .data(dto.getData())
-                .tipoRefeicao(dto.getTipoRefeicao())
-                .caloriasConsumidas(calorias)
-                .build();
-
-        return toDTO(registroRepository.save(registro));
-    }
 
     public List<RegistroRefeicaoResponseDTO> buscarPorDia(Long usuarioId, LocalDate data) {
         return registroRepository.findByUsuarioIdAndData(usuarioId, data)

@@ -74,7 +74,9 @@ public class AlimentoService {
         alimento.setGorduras(dto.getGorduras());
         alimento.setFibras(dto.getFibras());
         alimento.setTipo(dto.getTipo());
-        .densidadeGPorMl(dto.getDensidadeGPorMl() != null ? dto.getDensidadeGPorMl() : 1.0)
+        alimento.setDensidadeGPorMl(
+                dto.getDensidadeGPorMl() != null ? dto.getDensidadeGPorMl() : 1.0
+        );
         return toDTO(alimentoRepository.save(alimento));
     }
 
