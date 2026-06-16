@@ -7,7 +7,8 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class RegistroRefeicaoResponseDTO {
+public class
+RegistroRefeicaoResponseDTO {
 
     private Long id;
     private Long usuarioId;

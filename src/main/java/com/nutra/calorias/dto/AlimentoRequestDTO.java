@@ -12,6 +12,12 @@ public class AlimentoRequestDTO {
     @NotBlank(message = "Nome é obrigatório")
     private String nome;
 
+    @NotBlank(message = "Tipo é obrigatório")
+    @Pattern(regexp = "^(SOLIDO|BEBIDA)$", message = "Tipo deve ser SOLIDO ou BEBIDA")
+    private String tipo;
+
+    private Double densidadeGPorMl = 1.0;
+
     @NotNull(message = "Calorias por 100g é obrigatório")
     @Min(value = 0, message = "Calorias não pode ser negativo")
     private Double caloriasPor100g;

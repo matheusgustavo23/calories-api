@@ -55,4 +55,17 @@ public class AlimentoController {
         alimentoService.deletar(id);
         return ResponseEntity.noContent().build();
     }
+
+    @Operation(summary = "Listar bebidas")
+    @GetMapping("/bebidas")
+    public ResponseEntity<List<AlimentoResponseDTO>> listarBebidas() {
+        return ResponseEntity.ok(alimentoService.buscarPorTipo("BEBIDA"));
+    }
+
+    @Operation(summary = "Listar alimentos sólidos")
+    @GetMapping("/solidos")
+    public ResponseEntity<List<AlimentoResponseDTO>> listarSolidos() {
+        return ResponseEntity.ok(alimentoService.buscarPorTipo("SOLIDO"));
+    }
+
 }

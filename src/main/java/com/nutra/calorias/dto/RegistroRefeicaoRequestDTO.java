@@ -27,4 +27,8 @@ public class RegistroRefeicaoRequestDTO {
     @Pattern(regexp = "^(cafe|almoco|lanche|jantar)$",
             message = "Tipo deve ser: cafe, almoco, lanche ou jantar")
     private String tipoRefeicao;
+
+    @NotNull(message = "Quantidade em ml é obrigatória")
+    @Min(value = 1, message = "Quantidade deve ser maior que 0")
+    private Double quantidadeMl;
 }

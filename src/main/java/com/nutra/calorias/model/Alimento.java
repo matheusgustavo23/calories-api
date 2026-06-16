@@ -35,4 +35,11 @@ public class Alimento {
 
     @Min(0)
     private Double fibras;        // g por 100g
+
+    @Column(nullable = false)
+    private String tipo; // solido ou bebida
+
+    @Column(nullable = false)
+    private Double densidadeGPorMl; // padrão 1.0 para sólidos e água
+
 }

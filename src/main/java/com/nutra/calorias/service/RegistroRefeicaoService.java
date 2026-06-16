@@ -69,4 +69,32 @@ public class RegistroRefeicaoService {
                 .caloriasConsumidas(r.getCaloriasConsumidas())
                 .build();
     }
+
+    public RegistroRefeicaoResponseDTO salvar(RegistroRefeicaoRequestDTO dto) {
+        Usuario usuario = usuarioService.buscarEntidade(dto.getUsuarioId());
+        Alimento alimento = alimentoService.buscarEntidade(dto.getAlimentoId());
+
+        double quantidadeEmGramas;
+
+        if (alimento.getTipo().equals("BEBIDA")) {
+            // converte ml para gramas usando a densidade
+            double densidade = alimento.getDensidadeGPorMl() != null ? alimento.getDensidadeGPorMl() : 1.0;
+            quantidadeEmGramas = dto.getQuantidadeMl() * densidade;
+        } else {
+            quantidadeEmGramas = dto.getQuantidadeGramas();
+        }
+
+        double calorias = (alimento.getCaloriasPor100g() / 100) * quantidadeEmGramas;
+
+        RegistroRefeicao registro = RegistroRefeicao.builder()
+                .usuario(usuario)
+                .alimento(alimento)
+                .quantidadeGramas(quantidadeEmGramas)
+                .data(dto.getData())
+                .tipoRefeicao(dto.getTipoRefeicao())
+                .caloriasConsumidas(calorias)
+                .build();
+
+        return toDTO(registroRepository.save(registro));
+    }
 }

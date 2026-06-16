@@ -15,4 +15,6 @@ public class AlimentoResponseDTO {
     private Double carboidratos;
     private Double gorduras;
     private Double fibras;
+    private String tipo;
+    private Double densidadeGPorMl;
 }

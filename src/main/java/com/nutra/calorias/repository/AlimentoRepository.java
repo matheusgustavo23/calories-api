@@ -8,4 +8,5 @@ import java.util.List;
 @Repository
 public interface AlimentoRepository extends JpaRepository<Alimento, Long> {
     List<Alimento> findByNomeContainingIgnoreCase(String nome);
+    List<Alimento> findByTipo(String tipo);
 }

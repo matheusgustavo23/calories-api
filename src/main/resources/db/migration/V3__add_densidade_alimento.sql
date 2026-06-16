@@ -1,0 +1,1 @@
+ALTER TABLE alimentos ADD COLUMN densidade_g_por_ml DOUBLE NOT NULL DEFAULT 1.0;

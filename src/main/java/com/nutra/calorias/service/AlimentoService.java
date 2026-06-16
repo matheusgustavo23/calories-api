@@ -23,6 +23,8 @@ public class AlimentoService {
                 .carboidratos(dto.getCarboidratos())
                 .gorduras(dto.getGorduras())
                 .fibras(dto.getFibras())
+                .tipo(dto.getTipo())
+                .densidadeGPorMl(dto.getDensidadeGPorMl() != null ? dto.getDensidadeGPorMl() : 1.0)
                 .build();
         return toDTO(alimentoRepository.save(alimento));
     }
@@ -58,6 +60,8 @@ public class AlimentoService {
                 .carboidratos(a.getCarboidratos())
                 .gorduras(a.getGorduras())
                 .fibras(a.getFibras())
+                .tipo(a.getTipo())
+                .densidadeGPorMl(a.getDensidadeGPorMl())
                 .build();
     }
 
@@ -69,7 +73,14 @@ public class AlimentoService {
         alimento.setCarboidratos(dto.getCarboidratos());
         alimento.setGorduras(dto.getGorduras());
         alimento.setFibras(dto.getFibras());
+        alimento.setTipo(dto.getTipo());
+        .densidadeGPorMl(dto.getDensidadeGPorMl() != null ? dto.getDensidadeGPorMl() : 1.0)
         return toDTO(alimentoRepository.save(alimento));
+    }
+
+    public List<AlimentoResponseDTO> buscarPorTipo(String tipo) {
+        return alimentoRepository.findByTipo(tipo)
+                .stream().map(this::toDTO).toList();
     }
 
 }
